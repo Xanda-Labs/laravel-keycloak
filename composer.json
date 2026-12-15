@@ -1,0 +1,53 @@
+{
+    "name": "deron/laravel-keycloak",
+    "description": "Move a Laravel app's logins to Keycloak SSO: routes, user linking, logout, bearer tokens for mobile APIs and user/password import.",
+    "version": "1.0.0",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "deron/keycloak-php": "^1.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+        "socialiteproviders/keycloak": "^5.3"
+    },
+    "require-dev": {
+        "laravel/fortify": "^1.45",
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "suggest": {
+        "laravel/fortify": "Logout goes on to Keycloak through Fortify's LogoutResponse",
+        "inertiajs/inertia-laravel": "Logout and login redirects become full page visits automatically"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../keycloak-php"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Deron\\LaravelKeycloak\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Deron\\LaravelKeycloak\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Deron\\LaravelKeycloak\\KeycloakServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit tests"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
